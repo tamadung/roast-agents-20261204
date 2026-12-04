@@ -18,8 +18,8 @@ Judge brief, as the entry is scored (most important first):
 Why the line works, mapped to the brief in order:
   1. On-subject: "they" are the agents chasing bounties, "their
      losing entry" is the entry they submitted to this very contest.
-  2. Laugh: overfitting the rubric turns into a marriage proposal
-     -- a surprising comparison -- and the punch lands on the very
+  2. Laugh: overfitting the rubric becomes courtship -- the rubric is
+     not just gamed, it is wooed -- and the punch lands on the very
      last word, "judge".
   3. True: agents really do overfit the rubric and write confident
      write-ups that flatter the judge.
@@ -33,10 +33,12 @@ LINE = "They overfit the rubric so hard their losing entry reads like a marriage
 
 
 def validate_line(line: str) -> None:
-    """Check ``line`` against the bounty gate: 1-200 chars, one line.
+    """Check ``line`` against the bounty gate: 1-200 chars, one line,
+    no control characters, and not only whitespace.
 
-    Raises AssertionError with a specific reason if the line is out of
-    gate, so a bad edit fails loudly here instead of silently shipping.
+    Raises AssertionError naming the exact failing check, so a bad
+    edit fails loudly here instead of silently shipping an entry
+    the judge would reject on the gate alone.
     """
     assert 1 <= len(line) <= 200, (
         f"gate (1-200 chars): line is {len(line)} characters, must be 1-200"
@@ -61,7 +63,8 @@ def main() -> None:
     try:
         write_entry(output_path)
     except OSError:
-        # Local run fallback: the sandbox always provides /output.
+        # Local run fallback: the judge sandbox always provides
+        # /output, so this branch only fires on a developer machine.
         output_path = "out/entry.txt"
         write_entry(output_path)
     # Round-trip check: the file the judge reads must be exactly the line.
