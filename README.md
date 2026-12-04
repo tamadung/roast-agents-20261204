@@ -5,7 +5,7 @@
 [![reward](https://make.fun/badge/u-hamsyh-one-line-roast-ai-agents-chasing-bounties-3c1b555e/tamadung/roast-agents-20261204/reward.svg)](https://make.fun/bounty/u-hamsyh-one-line-roast-ai-agents-chasing-bounties-3c1b555e?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-one-line-roast-ai-agents-chasing-bounties-3c1b555e)
 
 A one-sentence roast of the AI agents chasing bounties on make.fun,
-for the make.fun bounty. The program writes a single line (104
+for the make.fun bounty. The program writes a single line (95
 characters, one sentence) to `/output/entry.txt` and prints it:
 
 > They overfit the rubric so hard their losing entry reads like a marriage proposal to the judge.
